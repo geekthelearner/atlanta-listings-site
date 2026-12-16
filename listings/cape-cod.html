@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/gallery.css">
 </head>
 <body>
 
@@ -23,7 +24,7 @@
 
 <section class="listing-hero">
   <div class="container photo-grid-section">
-    <div class="gallery-grid" id="photoGrid"></div>
+    <div id="gallery"></div>
   </div>
 </section>
 
@@ -36,49 +37,14 @@
 </div>
 
 <script>
-  var photos = ["exterior3.jpg","exterior1.jpg","exterior2.jpg","exterior4.jpg","exterior5.jpg","exterior6.jpg",
+  window.PHOTOS = ["exterior3.jpg","exterior1.jpg","exterior2.jpg","exterior4.jpg","exterior5.jpg","exterior6.jpg",
     "interior1.jpg","interior2.jpg","interior3.jpg","interior4.jpg","interior5.jpg","interior6.jpg","interior7.jpg",
     "interior8.jpg","interior9.jpg","interior10.jpg","interior11.jpg","interior12.jpg","interior13.jpg","interior14.jpg",
     "interior15.jpg","interior16.jpg","interior17.jpg","interior18.jpg","interior19.jpg","interior20.jpg"];
-  var base = "../assets/img/cape-cod/";
-  var grid = document.getElementById('photoGrid');
-  photos.forEach(function(name, i) {
-    var img = document.createElement('img');
-    img.src = base + name;
-    img.alt = "5700 Cape Cod Ln photo " + (i + 1);
-    img.loading = "lazy";
-    img.addEventListener('click', function() { openLightbox(i); });
-    grid.appendChild(img);
-  });
-
-  var current = 0;
-  var lightbox = document.getElementById('lightbox');
-  var lightboxImg = document.getElementById('lightboxImg');
-  var lightboxCount = document.getElementById('lightboxCount');
-
-  function openLightbox(i) {
-    current = i;
-    showCurrent();
-    lightbox.classList.add('open');
-  }
-  function showCurrent() {
-    lightboxImg.src = base + photos[current];
-    lightboxCount.textContent = (current + 1) + " / " + photos.length;
-  }
-  function closeLightbox() { lightbox.classList.remove('open'); }
-  function nav(dir) { current = (current + dir + photos.length) % photos.length; showCurrent(); }
-
-  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-  document.getElementById('lightboxPrev').addEventListener('click', function(e){ e.stopPropagation(); nav(-1); });
-  document.getElementById('lightboxNext').addEventListener('click', function(e){ e.stopPropagation(); nav(1); });
-  lightbox.addEventListener('click', function(e){ if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener('keydown', function(e) {
-    if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') nav(-1);
-    if (e.key === 'ArrowRight') nav(1);
-  });
+  window.PHOTO_BASE = "../assets/img/cape-cod/";
+  window.PHOTO_LABEL = "5700 Cape Cod Ln";
 </script>
+<script src="../assets/js/gallery.js"></script>
 
 <div class="container">
   <div class="listing-main">
