@@ -10,28 +10,16 @@ Standalone static website for two real estate listings represented by John L. Jo
 - `index.html` — home page listing both properties
 - `listings/` — individual listing detail pages
 - `assets/css/style.css` — shared styles
-- `assets/img/cape-cod/` and `assets/img/post-road/` — listing photos (see below)
-
-## One remaining step: upload the photos
-The HTML already references real photo filenames (`exterior1.jpg`, `interior1.jpg`, `baths-1.jpg`, etc.), but the image files themselves aren't in the repo yet — they were resized/compressed for web and written to two folders on John's Mac:
-
-- `~/Documents/5700 Cape Cod/web-ready/` (26 photos)
-- `~/Documents/829 Post Rd/web-ready/` (28 photos)
-
-To finish:
-1. On GitHub.com, go to this repo → **Add file → Create new file**, type `assets/img/cape-cod/.gitkeep`, and commit (this creates the folder). Do the same for `assets/img/post-road/.gitkeep`.
-2. Open each folder's page → **Add file → Upload files** → drag in all the JPGs from the matching `web-ready/` folder on the Mac.
-3. Commit directly to `main`.
-
-Once uploaded, every photo reference on the site will resolve automatically — no further HTML changes needed.
+- `assets/img/cape-cod/` and `assets/img/post-road/` — listing photos (uploaded, both complete)
 
 ## Done
 - ✅ Phone number set: (404) 434-1216 (call and text links on both listing pages)
 - ✅ Listing facts and descriptions populated from Zillow
+- ✅ Contact email set: johnljohnsonrealty@gmail.com (mailto links on both listing pages)
+- ✅ Photos uploaded: 26 Cape Cod photos + 28 Post Road photos, all live on the site
 
-## Still worth checking
-- Confirm the email address `john@provenancereinvest.com` used in the mailto links is correct (placeholder — not yet confirmed with John).
-- Optional: enable GitHub Pages (Settings → Pages → Deploy from branch `main`, root) to get a live, shareable URL.
+## Optional next step
+- Enable GitHub Pages (Settings → Pages → Deploy from branch `main`, root) to get a live, shareable URL.
 
 ## Notes
 Listing facts (price, beds/baths, sqft, description) were pulled from the public Zillow listings on 2026-12-16. There are some minor discrepancies between Zillow's header facts and its description text (e.g. sqft and bath count on the Cape Cod listing) — worth double-checking against the actual MLS listing.
